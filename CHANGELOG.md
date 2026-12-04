@@ -1,1 +1,1 @@
-- Fix NeoForge crash
+- Update RRV dependency info.
