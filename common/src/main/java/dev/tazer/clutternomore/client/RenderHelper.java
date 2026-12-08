@@ -6,7 +6,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
-//? if >=1.21.6 {
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else if >=1.21.6 {
 /*import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 //? if <1.21.2 {
@@ -41,7 +43,9 @@ public final class RenderHelper {
     }
 
     public static void blit(GuiGraphics graphics, ResourceLocation texture, int x, int y, int width, int height) {
-        //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, width, height, width, height);
+        *///?} else if >=1.21.6 {
         /*graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, width, height, width, height);
         *///?} else {
         RenderSystem.enableBlend();

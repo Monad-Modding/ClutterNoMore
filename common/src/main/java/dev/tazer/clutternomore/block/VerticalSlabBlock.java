@@ -163,7 +163,13 @@ public class VerticalSlabBlock extends HorizontalDirectionalBlock implements Sim
         return SimpleWaterloggedBlock.super.placeLiquid(level, pos, state, fluidState);
     }
 
-    //? if >=1.21.2 {
+    //? if >=26.4 {
+    /*@Override
+    public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluidState) {
+        if (state.getValue(DOUBLE)) return false;
+        return SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, state, fluidState);
+    }
+    *///?} else if >=1.21.2 {
     /*@Override
     public boolean canPlaceLiquid(@Nullable LivingEntity entity, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
         if (state.getValue(DOUBLE)) return false;

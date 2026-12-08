@@ -9,7 +9,7 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:${versioned("fabric_api")}")
     implementation("folk.sisby:kaleido-config:${setting("kaleido")}")
     include("folk.sisby:kaleido-config:${setting("kaleido")}")
-    compileOnly("mezz.jei:jei-$mcVersion-fabric:${integration("jei")}") { isTransitive = false }
+    compileOnly("mezz.jei:jei-$jeiMcVersion-fabric:${integration("jei")}") { isTransitive = false }
     integration("rrv")?.let { compileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:$it") { isTransitive = false } }
     compileOnly("dev.isxander:controlify:${integration("controlify")}") { isTransitive = false }
     compileOnly("maven.modrinth:mouse-tweaks:${integration("mousetweaks")}")

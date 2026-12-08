@@ -191,7 +191,10 @@ public final class ShapeBlocks {
         return ClutterNoMore.id(shapePrefix(stairs) + "vertical_" + step);
     }
 
+    private static boolean registered = false;
+
     public static void registerVariants() {
+        if (registered) return;
         Services.PLATFORM.beforeShapeRegistration();
         ClutterNoMoreConfig.Startup config = ClutterNoMore.STARTUP_CONFIG;
         List<ShapeType> types = new ArrayList<>();
@@ -240,6 +243,7 @@ public final class ShapeBlocks {
         resolveCopper();
         RuntimeData.generate();
         Services.PLATFORM.afterShapeRegistration();
+        registered = true;
     }
 
     private static void register(String path, Function<BlockBehaviour.Properties, Block> factory, BlockItem parent, ShapeType type) {

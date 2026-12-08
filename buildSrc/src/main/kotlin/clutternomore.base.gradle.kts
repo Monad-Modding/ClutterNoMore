@@ -121,3 +121,4 @@ replaceSince("26.2", "net.minecraft.advancements.Criterion", "net.minecraft.adva
 replaceSince("26.2", "Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
 replaceSince("26.2", "Minecraft.getInstance().setScreen(", "Minecraft.getInstance().gui.setScreen(")
 replaceSince("26.2", "minecraft.screen", "minecraft.gui.screen()")
+replaceSince("26.4", "Fluids.WATER.getSource(false)", "Fluids.WATER.getSource()")

@@ -19,14 +19,14 @@ stonecutter {
 
         branch("common") {
             versions("1.20.1", "1.21.1").buildscript("build.obfuscated.gradle.kts")
-            versions("26.1.2", "26.2", "26.3")
+            versions("26.1.2", "26.2", "26.3", "26.4")
         }
         branch("fabric") {
             versions("1.20.1", "1.21.1").buildscript("build.obfuscated.gradle.kts")
-            versions("26.1.2", "26.2", "26.3")
+            versions("26.1.2", "26.2", "26.3", "26.4")
         }
         branch("neoforge") {
-            versions("1.21.1", "26.1.2", "26.2", "26.3")
+            versions("1.21.1", "26.1.2", "26.2", "26.3", "26.4")
         }
         branch("forge") {
             versions("1.20.1")

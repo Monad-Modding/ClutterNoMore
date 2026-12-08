@@ -39,6 +39,7 @@
     "client.ReloadableResourceManagerMixin",
     "client.ScreenCloseMixin",
     "client.SessionSearchTreesMixin",
+    "client.SlotWidgetMixin",
     "client.SlotWrapperAccessor",
     "compat.controlify.InGameInputHandlerMixin",
     "compat.emi.ItemEmiStackMixin",

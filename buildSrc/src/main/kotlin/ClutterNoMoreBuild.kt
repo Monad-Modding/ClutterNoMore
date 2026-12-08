@@ -11,6 +11,10 @@ val Project.stonecutterBuild: StonecutterBuildExtension
 val Project.mcVersion: String
     get() = stonecutterBuild.current.version
 
+val Project.jeiMcVersion: String
+    get() = if (mcAtLeast("26.4")) "26.3"
+            else mcVersion
+
 val Project.platform: String
     get() = requireNotNull(parent) { "$path is not a Stonecutter node" }.name
 

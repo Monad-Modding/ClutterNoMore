@@ -100,7 +100,10 @@ public final class ClutterNoMoreNeoForgeClient {
     }
 
     private static void onRenderGui(RenderGuiEvent.Post event) {
-        ClutterNoMoreClient.onRenderGui(event.getGuiGraphics(), event.getPartialTick());
+        ClutterNoMoreClient.onRenderGui(event.getGuiGraphics()
+                //? if <26.4
+                , event.getPartialTick()
+        );
     }
 
     private static void onClientTick(ClientTickEvent.Pre event) {

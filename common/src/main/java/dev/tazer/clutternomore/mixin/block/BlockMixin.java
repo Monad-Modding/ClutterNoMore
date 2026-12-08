@@ -33,10 +33,17 @@ import java.util.Map;
 @Mixin(Block.class)
 public abstract class BlockMixin {
 
+    //? if >=26.4 {
+    /*@ModifyReturnValue(method = "getDrops", at = @At("RETURN"))
+    private static List<ItemStack> cnm$getDrops(List<ItemStack> original, BlockState state, ServerLevel level, BlockPos pos, BlockEntity blockEntity) {
+        return cnm$inheritDrops(original, state, level, pos, blockEntity, null, ItemStack.EMPTY);
+    }
+    *///?} else {
     @ModifyReturnValue(method = "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;)Ljava/util/List;", at = @At("RETURN"))
     private static List<ItemStack> cnm$getDrops(List<ItemStack> original, BlockState state, ServerLevel level, BlockPos pos, BlockEntity blockEntity) {
         return cnm$inheritDrops(original, state, level, pos, blockEntity, null, ItemStack.EMPTY);
     }
+    //?}
 
     //? if >=26 {
     /*@ModifyReturnValue(method = "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemInstance;)Ljava/util/List;", at = @At("RETURN"))

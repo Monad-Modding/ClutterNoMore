@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AbstractContainerScreen.class)
 public class AbstractContainerScreenMixin {
 
+    //? if <26.4 {
     //? if >=26 {
     /*@Inject(method = "extractSlot", at = @At("RETURN"))
     private void cnm$shapeIndicator(GuiGraphics graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
@@ -30,6 +31,7 @@ public class AbstractContainerScreenMixin {
             RenderHelper.shapeBadge(graphics, slot.getItem(), slot.x, slot.y);
         }
     }
+    //?}
 
     //? if >=1.21.9 {
     /*@Inject(method = "checkHotbarKeyPressed", at = @At("HEAD"), cancellable = true)

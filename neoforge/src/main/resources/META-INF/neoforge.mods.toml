@@ -9,6 +9,7 @@ version = "${version}"
 displayName = "${name}"
 displayURL = "https://modrinth.com/mod/clutternomore"
 logoFile = "logo.png"
+iconFile = "logo.png"
 authors = "${authors}"
 description = '''${description}'''
 

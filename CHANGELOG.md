@@ -1,1 +1,2 @@
-- Update RRV dependency info.
+- Port to 26.4
+- Add newer NeoForge icon metadata.

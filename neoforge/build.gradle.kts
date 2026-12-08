@@ -34,7 +34,7 @@ dependencies {
     if (!mcAtLeast("1.21.9")) {
         "additionalRuntimeClasspath"("folk.sisby:kaleido-config:${setting("kaleido")}")
     }
-    compileOnly("mezz.jei:jei-$mcVersion-neoforge:${integration("jei")}") { isTransitive = false }
+    compileOnly("mezz.jei:jei-$jeiMcVersion-neoforge:${integration("jei")}") { isTransitive = false }
     integration("emi")?.let { compileOnly("dev.emi:emi-neoforge:$it") { isTransitive = false } }
     integration("rrv")?.let { compileOnly("cc.cassian.rrv:reliable-recipe-viewer-neoforge:$it") { isTransitive = false } }
     compileOnly("dev.isxander:controlify:${integration("controlify")}") { isTransitive = false }

@@ -1,6 +1,6 @@
 [versions]
 stonecutter = "0.9.8"
-loom = "1.18.4"
+loom = "1.19.7"
 moddev = "2.0.148"
 mod-publish = "1.1.0"
 

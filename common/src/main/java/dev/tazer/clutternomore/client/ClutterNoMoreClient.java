@@ -41,6 +41,9 @@ import net.minecraft.client.DeltaTracker;
 //? if <26.3 {
 import org.lwjgl.glfw.GLFW;
 //?}
+//? if >=26.4 {
+/*import net.minecraft.client.gui.components.inventory.SlotWidget;
+*///?}
 
 import java.util.List;
 
@@ -100,7 +103,13 @@ public final class ClutterNoMoreClient {
     @Nullable
     public static Slot getHoveredSlot() {
         if (!(Minecraft.getInstance().screen instanceof AbstractContainerScreen<?> screen)) return null;
+        //? if >=26.4 {
+        /*SlotWidget slotWidget = ((AbstractContainerScreenAccessor) screen).cnm$getHoveredSlot();
+        if (slotWidget == null) return null;
+        return slotWidget.slot();
+        *///?} else {
         return ((AbstractContainerScreenAccessor) screen).cnm$getHoveredSlot();
+        //?}
     }
 
     public static boolean isHoveringSwitchableSlot() {
@@ -242,7 +251,7 @@ public final class ClutterNoMoreClient {
             case TOGGLE -> showTooltip = !showTooltip;
             case PRESS -> {
                 if (!(screen instanceof AbstractContainerScreen<?> containerScreen)) return;
-                Slot slot = ((AbstractContainerScreenAccessor) containerScreen).cnm$getHoveredSlot();
+                Slot slot = getHoveredSlot();
                 if (slot == null || !canSwitch(slot)) return;
                 switchShape(slot, containerScreen.getMenu().containerId, slot.getItem(), -1, true);
             }
@@ -279,7 +288,11 @@ public final class ClutterNoMoreClient {
         }
     }
 
-    //? if >=1.21 {
+    //? if >=26.4 {
+    /*public static void onRenderGui(GuiGraphics graphics) {
+        renderOverlay(graphics, graphics.partialTicks());
+    }
+    *///?} else if >=1.21 {
     public static void onRenderGui(GuiGraphics graphics, DeltaTracker tracker) {
         renderOverlay(graphics, tracker.getGameTimeDeltaTicks());
     }
@@ -287,7 +300,7 @@ public final class ClutterNoMoreClient {
 
     public static boolean selectHoveredShape(int index) {
         if (!showTooltip || !(Minecraft.getInstance().screen instanceof AbstractContainerScreen<?> screen)) return false;
-        Slot slot = ((AbstractContainerScreenAccessor) screen).cnm$getHoveredSlot();
+        Slot slot = getHoveredSlot();
         if (slot == null || !canSwitch(slot)) return false;
         if (index < ShapeMap.getShapes(slot.getItem().getItem()).size()) {
             switchShapeTo(slot, screen.getMenu().containerId, slot.getItem(), index);
@@ -403,7 +416,7 @@ public final class ClutterNoMoreClient {
 
     public static boolean allowScreenScroll(Screen screen, double mouseX, double mouseY, double scrollX, double scrollY) {
         if (!showTooltip || !(screen instanceof AbstractContainerScreen<?> containerScreen)) return true;
-        Slot slot = ((AbstractContainerScreenAccessor) containerScreen).cnm$getHoveredSlot();
+        Slot slot = getHoveredSlot();
         if (slot == null || !canSwitch(slot)) return true;
         switchShape(slot, containerScreen.getMenu().containerId, slot.getItem(), direction(scrollY), CONFIG.wrapScrolling.value());
         return false;
