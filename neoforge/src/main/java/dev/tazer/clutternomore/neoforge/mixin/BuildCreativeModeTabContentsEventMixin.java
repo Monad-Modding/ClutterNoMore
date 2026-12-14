@@ -20,9 +20,9 @@ public abstract class BuildCreativeModeTabContentsEventMixin {
     @Shadow
     public abstract void insertAfter(ItemStack existingEntry, ItemStack newEntry, CreativeModeTab.TabVisibility visibility);
 
-    @Inject(method = "accept", at = @At("HEAD"), cancellable = true)
-    private void cnm$hideShapes(ItemStack newEntry, CreativeModeTab.TabVisibility visibility, CallbackInfo ci) {
-        if (ShapeMap.isShape(newEntry.getItem())) {
+    @Inject(method = {"accept", "insertFirst", "remove"}, at = @At("HEAD"), cancellable = true)
+    private void cnm$ignoreShapes(ItemStack entry, CreativeModeTab.TabVisibility visibility, CallbackInfo ci) {
+        if (ShapeMap.isShape(entry.getItem())) {
             ci.cancel();
         }
     }

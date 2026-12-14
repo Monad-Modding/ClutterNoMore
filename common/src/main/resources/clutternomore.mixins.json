@@ -11,6 +11,7 @@
     "block.BlockMixin",
     "block.IronBarsBlockMixin",
     "creative.CreativeModeTabsAccessor",
+    "creative.CreativeModeTabsMixin",
     "creative.ItemDisplayBuilderMixin",
     "item.DataComponentInitializersMixin",
     "item.DataComponentMapBuilderAccessor",

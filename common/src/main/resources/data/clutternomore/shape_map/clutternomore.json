@@ -136,7 +136,9 @@
         "is_blockitem": true,
         "none_of": [
           { "exists": ["${ns}:${stem}_planks"] },
-          { "exists": ["${ns}:${stem}_block"] }
+          { "exists": ["${ns}:${stem}_block"] },
+          { "exists": ["${ns}:${stem}${end}_planks"] },
+          { "exists": ["${ns}:${stem}${end}_block"] }
         ]
       }
     },
@@ -177,7 +179,9 @@
         "is_blockitem": true,
         "none_of": [
           { "exists": ["/[^:]+:${stem}_planks/"] },
-          { "exists": ["/[^:]+:${stem}_block/"] }
+          { "exists": ["/[^:]+:${stem}_block/"] },
+          { "exists": ["minecraft:${stem}${end}_planks"] },
+          { "exists": ["minecraft:${stem}${end}_block"] }
         ]
       }
     },

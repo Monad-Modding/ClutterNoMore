@@ -63,6 +63,7 @@ public final class ClutterNoMoreClient {
 
     private static boolean showTooltip;
     private static boolean keyHeld;
+    private static boolean recipeViewerIncompatible;
     private static long lastSend;
     private static double scrollProgress;
 
@@ -121,6 +122,7 @@ public final class ClutterNoMoreClient {
     }
 
     public static boolean isHoveringRecipeViewer() {
+        if (recipeViewerIncompatible) return false;
         try {
             if (Services.PLATFORM.isModLoaded("jei") && JeiCompat.isHoveringIngredient()) return true;
             //? if <1.21.4 {
@@ -129,7 +131,9 @@ public final class ClutterNoMoreClient {
             //? if >=26 {
             /*if (Services.PLATFORM.isModLoaded("rrv") && RrvCompat.isHoveringIngredient()) return true;
             *///?}
-        } catch (Throwable ignored) {
+        } catch (LinkageError error) {
+            recipeViewerIncompatible = true;
+            ClutterNoMore.LOGGER.warn("The installed recipe viewer does not match the API ClutterNoMore was built against, so shape switching no longer checks it", error);
         }
         return false;
     }

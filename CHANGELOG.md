@@ -1,2 +1,4 @@
-- Port to 26.4
-- Add newer NeoForge icon metadata.
+- Fixed blocks disappearing from creative tabs when a mod removes one of their shapes on NeoForge
+- Fixed blocks missing from creative search
+- Fixed grass being grouped with grass blocks in 1.20.1
+- Removed upper version limits on mods with compat
